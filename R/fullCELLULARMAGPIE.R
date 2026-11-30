@@ -282,14 +282,14 @@ fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
              endYear = lpjYears[length(lpjYears)],
              yearsOver = 30, kcr = "all", version = lpjml ,
              timeStep = 5, extremeType = "multi", gsadapt = TRUE, source = "Biess2024", aggregate = "cluster", round = 6,
-             outputStatistics = stats, file = paste0("f14_ext_yld_risk_", ctype, ".cs3"))           
+             outputStatistics = stats, file = paste0("f14_ext_yld_risk.cs3"))           
   
    # Yield reduction risk due to extremes constgsadapt
   calcOutput("RiskYieldExtremes", subtype = climatetype, initialYear = 2025,
              endYear = lpjYears[length(lpjYears)],
              yearsOver = 30, kcr = "all", version = lpjml,
              timeStep = 5, extremeType = "multi", gsadapt = FALSE, source = "Biess2024", aggregate = "cluster", round = 6,
-             outputStatistics = stats, file = paste0("f14_ext_yld_risk_constgsadapt_", ctype, ".cs3"))  
+             outputStatistics = stats, file = paste0("f14_ext_yld_risk_constgsadap.cs3"))  
 
   # 22 land conservation
   calcOutput("ProtectedAreaBaseline", nclasses = "seven",
