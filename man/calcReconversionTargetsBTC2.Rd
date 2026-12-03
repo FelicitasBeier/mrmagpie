@@ -20,9 +20,13 @@ m1 = 2030 target, m2 = cumulative 2050 target.
 The regional targets are distributed to the cells of each AgMIP region in descending order of the
 restoration priority (RRp) until the target is met. A cell provides at most its pool area, and at
 most its 2020 cropland and pasture (pool C) or its 2020 secondary forest outside WDPA and the BTC2
-conservation layer (pool D). The part of the pool D
-target that does not fit goes to pool D forest in the BTC2 conservation layer ("forest_consv"). A message
-lists regions where this land is smaller than the target.
+conservation layer (pool D). The part of the pool D target that does not fit goes to pool D forest in
+the BTC2 conservation layer ("forest_consv"). A message lists regions where this land is smaller than
+the target.
+
+Pool D is managed forest in the protocol: naturally regenerating forest with signs of management
+and planted forest. Here it is matched to secondary forest only, not to the planted forest of the
+land type forestry.
 
 Rehabilitation targets of degraded agricultural land (pool B, "rehab") are filled the same way, in
 descending order of the degraded share of the cell, on at most its 2020 cropland and pasture.

@@ -6,9 +6,13 @@
 #' The regional targets are distributed to the cells of each AgMIP region in descending order of the
 #' restoration priority (RRp) until the target is met. A cell provides at most its pool area, and at
 #' most its 2020 cropland and pasture (pool C) or its 2020 secondary forest outside WDPA and the BTC2
-#' conservation layer (pool D). The part of the pool D
-#' target that does not fit goes to pool D forest in the BTC2 conservation layer ("forest_consv"). A message
-#' lists regions where this land is smaller than the target.
+#' conservation layer (pool D). The part of the pool D target that does not fit goes to pool D forest in
+#' the BTC2 conservation layer ("forest_consv"). A message lists regions where this land is smaller than
+#' the target.
+#'
+#' Pool D is managed forest in the protocol: naturally regenerating forest with signs of management
+#' and planted forest. Here it is matched to secondary forest only, not to the planted forest of the
+#' land type forestry.
 #'
 #' Rehabilitation targets of degraded agricultural land (pool B, "rehab") are filled the same way, in
 #' descending order of the degraded share of the cell, on at most its 2020 cropland and pasture.
@@ -23,6 +27,13 @@
 #' }
 #'
 calcReconversionTargetsBTC2 <- function(pools = c("ag", "forest")) {
+  pools <- unique(pools)
+  unknown <- setdiff(pools, c("ag", "forest", "rehab"))
+  if (length(unknown) > 0) {
+    stop("Unknown pools: ", paste(unknown, collapse = ", "), "; use ag, forest, rehab")
+  }
+
+  # pool areas, priority and targets of the protocol; 2020 land, WDPA and BTC2 conservation layer on the same cells
   area <- collapseDim(readSource("BendingTheCurve2", subtype = "pools", convert = "onlycorrect"), dim = 2)
   rrp <- collapseDim(readSource("BendingTheCurve2", subtype = "rrp", convert = "onlycorrect"), dim = 2)
   targets <- readSource("BendingTheCurve2", subtype = "targets", convert = "onlycorrect")
@@ -32,19 +43,24 @@ calcReconversionTargetsBTC2 <- function(pools = c("ag", "forest")) {
   wdpa <- calcOutput("ProtectedAreaBaseline", aggregate = FALSE, nclasses = "seven",
                      cells = "lpjcell", magpie_input = TRUE)[getItems(area, dim = 1), "y2020", "WDPA.secdforest"]
   btc2 <- calcOutput("ConservationBTC2", aggregate = FALSE)[getItems(area, dim = 1), , "BTC2.secdforest"]
+  # 2020 secondary forest outside WDPA (secdNoWdpa) and also outside the BTC2 conservation layer (secdFree)
   secdNoWdpa <- pmax(0, as.vector(land[, , "secdforest"]) - as.vector(wdpa))
   secdFree <- pmax(0, secdNoWdpa - as.vector(btc2))
 
   agLand <- as.vector(dimSums(land[, , c("crop", "past")], dim = 3))
+  # what a cell can provide per pool: its pool area, capped by the 2020 land the pool is matched to
   capacity <- list(ag = pmin(as.vector(area[, , "poolC"]), agLand),
                    forest = pmin(as.vector(area[, , "poolD"]), secdFree),
                    rehab = pmin(as.vector(area[, , "poolB"]), agLand))
+  # pool D area beyond the free secondary forest, on secondary forest in the BTC2 layer
   capacity$forest_consv <- pmin(as.vector(area[, , "poolD"]), secdNoWdpa) - capacity$forest
+  # "forest" is returned with "forest_consv" right after it; both fill the pool D target
   if ("forest" %in% pools) {
-    pools <- append(setdiff(pools, "forest_consv"), "forest_consv", after = match("forest", pools))
+    pools <- append(pools, "forest_consv", after = match("forest", pools))
   }
   poolOf <- c(ag = "poolC", forest = "poolD", forest_consv = "poolD", rehab = "poolB")[pools]
 
+  # AgMIP region of each cell
   mapping <- toolGetMapping("regionmappingAgMIP.csv", type = "regional", where = "mappingfolder")
   region <- mapping$RegionCode[match(getItems(area, dim = "iso", full = TRUE), mapping$CountryCode)]
   if (anyNA(region) || !setequal(unique(region), getItems(targets, dim = 1))) {

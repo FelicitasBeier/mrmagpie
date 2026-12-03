@@ -21,10 +21,9 @@
 #' }
 #'
 readBendingTheCurve2 <- function(subtype) {
-  map <- toolGetMappingCoord2Country(pretty = TRUE)
-
   # raster layers (shares of pixel area, or values) at the land cells
   toCells <- function(layers) {
+    map <- toolGetMappingCoord2Country(pretty = TRUE)
     out <- as.magpie(as.matrix(terra::extract(layers, map[c("lon", "lat")], ID = FALSE)), spatial = 1)
     dimnames(out) <- list("x.y.iso" = paste(map$coords, map$iso, sep = "."), "t" = NULL, "data" = names(layers))
     return(out)
