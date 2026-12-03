@@ -91,6 +91,7 @@ calcPastrTauHist <- function() {
     min = 0,
     max = 10,
     description = paste0("Historical trends in managed pastures ",
-                         "land use intensity (Tau) based on FAO yield trends")
+                         "land use intensity (Tau) based on FAO yield trends"),
+    aggregationArguments = list(zeroWeight = "fix")
   ))
 }
