@@ -5,7 +5,7 @@
 \title{calcEnvmtlFlow}
 \usage{
 calcEnvmtlFlow(
-  lpjml = "lpjml5.9.5-m1",
+  lpjml = "lpjml5.10.0-m4",
   climatetype = "GSWP3-W5E5:historical",
   seasonality = "grper"
 )

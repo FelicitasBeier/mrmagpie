@@ -4,7 +4,7 @@
 \alias{calcTopsoilCarbon}
 \title{calcTopsoilCarbon}
 \usage{
-calcTopsoilCarbon(lpjml = "lpjml5.9.5-m1", climatetype = "MRI-ESM2-0:ssp370")
+calcTopsoilCarbon(lpjml = "lpjml5.10.0-m4", climatetype = "MRI-ESM2-0:ssp370")
 }
 \arguments{
 \item{lpjml}{Defines LPJmL version for crop/grass and natveg specific inputs}

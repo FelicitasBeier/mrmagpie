@@ -335,7 +335,7 @@ fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
              file = paste0("f30_croparea_w_initialisation_", ctype, ".mz"))
 
   ### As part of mrwater/multiple cropping integration: Change to this function.
-  #calcOutput("MulticroppingIntensity", selectyears = magYears, round = 4,
+  # calcOutput("MulticroppingIntensity", selectyears = magYears, round = 4,
   #           scenario = "crop", sectoral = "kcr",
   #           outputStatistics = stats, file = "fm_multicropping.cs3",
   #           aggregate = "cluster")
@@ -481,8 +481,7 @@ fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
                round = roundArea, aggregateCrops = TRUE,
                aggregate = "cluster", file = paste0("area_irrig_ini_", ctype, ".mz"))
 
-    # To Do: IrrigAreaCommitted should be the "Area actually irrigated in MAgPIE" / area irrigated in initialization year
-    # To Do: keep AreaEquippedForIrrigation, too, but use LandInG (calcCroparea) instead of LUH
+    # To Do: IrrigAreaCommitted should be the "Area actually irrigated in MAgPIE"/area irrigated in initialization year
   }
   # keep during development, but delete once mrwater implementation is only remaining
   calcOutput("AreaEquippedForIrrigation",

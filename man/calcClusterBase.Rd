@@ -4,7 +4,7 @@
 \alias{calcClusterBase}
 \title{calcClusterBase}
 \usage{
-calcClusterBase(clusterdata = "yield_airrig", lpjml = "lpjml5.9.5-m1")
+calcClusterBase(clusterdata = "yield_airrig", lpjml = "lpjml5.10.0-m4")
 }
 \arguments{
 \item{clusterdata}{similarity data to be used to determine clusters:

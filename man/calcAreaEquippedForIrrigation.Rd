@@ -16,20 +16,19 @@ List of magpie objects with results on country/cellular level,
         weight on country level, unit and description.
 }
 \description{
-Calculates the area equipped for irrigation based on LUH3 or
-             Mehta data sets.
-             For LUH3, it assumes, that all cropland irrigated in the last
-             20 years at least once is equipped for irrigation.
-             Mehta et al. (2022) directly report Global Area Equipped for
-             Irrigation for the years 1900-2015
+Calculates the area equipped for irrigation from the physical irrigated croparea
+             of \code{calcCroparea} including irrigated fallow land, so that it is consistent
+             with the irrigated croparea and irrigated fallow land of the MAgPIE initialisation.
+             Cropland irrigated (incl. irrigated fallow) at least once in the last 20 years
+             is assumed to be equipped for irrigation.
 }
 \examples{
 \dontrun{
-calcOutput("AreaEquippedForIrrigation", source = "LUH3", cellular = TRUE, aggregate = FALSE)
+calcOutput("AreaEquippedForIrrigation", cellular = TRUE, aggregate = FALSE)
 }
 }
 \seealso{
-[calcLanduseInitialisation()]
+[calcCroparea()]
 }
 \author{
 Benjamin Leon Bodirsky, Kristine Karstens, Felicitas Beier

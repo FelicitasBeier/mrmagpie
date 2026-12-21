@@ -7,7 +7,7 @@
 calcClusterHierarchical(
   regionscode,
   ncluster,
-  lpjml = "lpjml5.9.5-m1",
+  lpjml = "lpjml5.10.0-m4",
   clusterdata = "yield_airrig",
   mode = "h",
   weight = NULL
