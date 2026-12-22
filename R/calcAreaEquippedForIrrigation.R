@@ -1,9 +1,9 @@
 #' @title calcAreaEquippedForIrrigation
 #' @description Calculates the area equipped for irrigation from the physical irrigated croparea
-#'              of \code{calcCroparea} including irrigated fallow land, so that it is consistent
-#'              with the irrigated croparea and irrigated fallow land of the MAgPIE initialisation.
-#'              Cropland irrigated (incl. irrigated fallow) at least once in the last 20 years
-#'              is assumed to be equipped for irrigation.
+#'              of \code{calcCroparea} (excluding fallow land), so that it is consistent with the
+#'              irrigated croparea used for the MAgPIE initialisation.
+#'              Cropland irrigated at least once in the last 20 years is assumed to be
+#'              equipped for irrigation.
 #'
 #' @param cellular    if TRUE: 0.5 degree resolution returned
 #' @param selectyears default on "past"
@@ -25,8 +25,8 @@ calcAreaEquippedForIrrigation <- function(cellular = FALSE,
   selectyears <- sort(magpiesets::findset(selectyears, noset = "original"))
   years       <- as.integer(substring(selectyears, 2))
 
-  # physical irrigated croparea including irrigated fallow land (in Mha)
-  irrigArea <- calcOutput("Croparea", sectoral = "kcr", physical = TRUE, fallow = TRUE,
+  # physical irrigated croparea (in Mha)
+  irrigArea <- calcOutput("Croparea", sectoral = "kcr", physical = TRUE, fallow = FALSE,
                           cellular = TRUE, irrigation = TRUE, aggregate = FALSE)
   irrigArea <- dimSums(irrigArea[, , "irrigated"], dim = 3)
 

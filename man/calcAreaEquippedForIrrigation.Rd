@@ -17,10 +17,10 @@ List of magpie objects with results on country/cellular level,
 }
 \description{
 Calculates the area equipped for irrigation from the physical irrigated croparea
-             of \code{calcCroparea} including irrigated fallow land, so that it is consistent
-             with the irrigated croparea and irrigated fallow land of the MAgPIE initialisation.
-             Cropland irrigated (incl. irrigated fallow) at least once in the last 20 years
-             is assumed to be equipped for irrigation.
+             of \code{calcCroparea} (excluding fallow land), so that it is consistent with the
+             irrigated croparea used for the MAgPIE initialisation.
+             Cropland irrigated at least once in the last 20 years is assumed to be
+             equipped for irrigation.
 }
 \examples{
 \dontrun{
