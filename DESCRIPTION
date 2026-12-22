@@ -33,6 +33,7 @@ Depends:
     mrwater (>= 1.13.0),
     R (>= 3.5.0)
 Imports:
+    data.table,
     digest,
     dplyr,
     ggplot2,

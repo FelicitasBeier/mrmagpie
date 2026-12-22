@@ -47,7 +47,7 @@ calcRiskYieldExtremes <- function(subtype = "MRI-ESM2-0:ssp370", initialYear = 2
 targetYears <- as.integer(seq(initialYear, endYear, by = timeStep))
 
  # ---- Hazard (binary) -------------------------------------------------------
-  binaryHazard <- as.data.table(readSource(source, subtype = paste0(subtype, ":", extremeType),
+  binaryHazard <- as.data.table(readSource("Biess2024", subtype = paste0(subtype, ":", extremeType),
                                            subset = seq((initialYear - yearsOver + 1), endYear, 1)))
   setnames(binaryHazard, c("celliso.region.region1", "Year", "Data1.data.data1"), c("celliso", "year", "data"))
   binaryHazard <- binaryHazard[, list(celliso, year = asYear(year), valueHazard = value)]
