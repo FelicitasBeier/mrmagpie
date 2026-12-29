@@ -46,7 +46,7 @@
 fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
                                ctype = "c200",
                                climatetype = "MRI-ESM2-0:ssp370",
-                               lpjml = "lpjml5.10.0-m4",
+                               lpjml = "lpjml5.10.0-m5",
                                isimip = NULL,
                                clusterweight = NULL,
                                emu_id = NULL) { # nolint
@@ -336,7 +336,7 @@ fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
 
 
   # 30 crop
-  # LUH-based croparea for initialisation
+  # croparea for initialisation (LandInG physical croparea, excluding fallow)
   calcOutput("Croparea", sectoral = "kcr", physical = TRUE,
              cellular = TRUE, irrigation = FALSE, round = roundArea,
              years = pastTil2015,
@@ -489,13 +489,11 @@ fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
   # 41 area equipped for irrigation
   if (grepl("mrwater", dev)) {
     # area committed for irrigation according to data set used in mrwater
-    # Note: currently, this is based on LandInG; To Do: change to LandInG for other croparea inputs
+    # (irrigated croparea of the croparea initialisation, f30_croparea_w_initialisation)
     calcOutput("IrrigAreaCommitted",
                selectyears = magYearsPastLong, iniyear = iniyear,
                round = roundArea, aggregateCrops = TRUE,
                aggregate = "cluster", file = paste0("area_irrig_ini_", ctype, ".mz"))
-
-    # To Do: IrrigAreaCommitted should be the "Area actually irrigated in MAgPIE"/area irrigated in initialization year
   }
   # keep during development, but delete once mrwater implementation is only remaining
   calcOutput("AreaEquippedForIrrigation",

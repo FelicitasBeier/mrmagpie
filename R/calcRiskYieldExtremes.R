@@ -26,7 +26,7 @@
 #' @importFrom stats wilcox.test
 
 calcRiskYieldExtremes <- function(subtype = "MRI-ESM2-0:ssp370", initialYear = 2025, endYear = 2100,
-                                  yearsOver = 30, kcr = "all", version = "lpjml5.10.0-m4",
+                                  yearsOver = 30, kcr = "all", version = "lpjml5.10.0-m5",
                                   timeStep = 5, extremeType = "multi", gsadapt = TRUE, source = "Biess2024") {
 
  if (!(source %in% c("Biess2024"))) {

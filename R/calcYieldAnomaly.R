@@ -22,7 +22,7 @@
 #' @importFrom data.table :=
 
 calcYieldAnomaly <- function(climatetype = "MRI-ESM2-0:ssp370", initialYear = 1995, endYear = 2100,
-                             yearsOver = 30, kcr = "all", version = "lpjml5.10.0-m4",
+                             yearsOver = 30, kcr = "all", version = "lpjml5.10.0-m5",
                              timeStep = 5, gsadapt = TRUE) {
 
   year <- celliso <- data <- value <- rollingMean <- anomaly <- NULL

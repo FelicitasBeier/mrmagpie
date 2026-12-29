@@ -30,7 +30,7 @@
 #' @importFrom mrlandcore toolLPJmLHarmonize
 #' @importFrom mstools toolHarmonize2Baseline
 
-calcYieldsMAgPIE <- function(datasource = list(lpjml = "lpjml5.10.0-m4", isimip = NULL),
+calcYieldsMAgPIE <- function(datasource = list(lpjml = "lpjml5.10.0-m5", isimip = NULL),
                              climatetype = "GSWP3-W5E5:historical",
                              selectyears = seq(1965, 2100, by = 5),
                              multicropping = FALSE,
