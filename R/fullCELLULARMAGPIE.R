@@ -554,6 +554,13 @@ fullCELLULARMAGPIE <- function(rev = numeric_version("0.1"), dev = "",
                selectyears = lpjYears, iniyear = iniyear,
                aggregate = FALSE, file = paste0("area_pot_irrig", "_0.5", ".mz"))
 
+    # Land available for irrigation (suitable land before water limitation):
+    # end point of the interpolation of PIA and water between the land variants curr and pot
+    calcOutput("WaterDataMAgPIE", output = "PotIrrigLand",
+               lpjml = lpjml, climatetype = climatetype,
+               selectyears = lpjYears, iniyear = iniyear,
+               aggregate = "cluster", file = paste0("avl_land_irrig_", ctype, ".mz"))
+
     # Potential irrigation water withdrawals and consumption from renewable sources
     calcOutput("WaterDataMAgPIE", output = "WaterAvlMAgPIE",
                lpjml = lpjml, climatetype = climatetype,
